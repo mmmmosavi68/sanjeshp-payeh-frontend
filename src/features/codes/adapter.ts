@@ -15,7 +15,8 @@ import type { CodeDto } from "./types";
 export type CodeRef = { primaryCode: number; subCode: number };
 export type CodeKey = string;
 
-export const API_SUPPORTS_CODE_FIELDS = process.env.NEXT_PUBLIC_API_CODE_FIELDS === "1";
+// export const API_SUPPORTS_CODE_FIELDS = process.env.NEXT_PUBLIC_API_CODE_FIELDS === "1";
+export const API_SUPPORTS_CODE_FIELDS = true;
 
 /** Logical code fields that other DTOs reference, mapped to their API field names. */
 export const CODE_REFERENCE_FIELDS = {
@@ -50,11 +51,7 @@ export function findCodeByKey(codes: readonly CodeDto[], key: CodeKey | null | u
 }
 
 /** Builds the request fields for one code reference, e.g. `{ examTypeId: 12 }` (+ primary/sub when supported). */
-export function toApiCodeFields(
-  field: CodeReferenceField,
-  key: CodeKey | null | undefined,
-  codes: readonly CodeDto[],
-): Record<string, number> {
+export function toApiCodeFields(field: CodeReferenceField, key: CodeKey | null | undefined, codes: readonly CodeDto[]): Record<string, number> {
   const names = CODE_REFERENCE_FIELDS[field];
   const ref = parseCodeKey(key);
   if (!ref) return {};
@@ -72,11 +69,7 @@ export function toApiCodeFields(
 type MaybeCodeFields = Partial<Record<string, number | null | undefined>>;
 
 /** Reads a response's code reference as `CodeKey` (prefers primary/sub from the API, falls back to the Id). */
-export function readCodeKey(
-  field: CodeReferenceField,
-  dto: MaybeCodeFields,
-  codes: readonly CodeDto[],
-): CodeKey | null {
+export function readCodeKey(field: CodeReferenceField, dto: MaybeCodeFields, codes: readonly CodeDto[]): CodeKey | null {
   const names = CODE_REFERENCE_FIELDS[field];
   const primaryCode = dto[names.primary];
   const subCode = dto[names.sub];

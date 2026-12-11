@@ -8,9 +8,9 @@ export const CODE_ROOT = { primaryCode: 0, subCode: 0 } as const;
 export const CODE_GROUP_SUB_CODE = 0;
 
 export const CODE_GROUPS = {
-  universityType: 6,
-  examType: 900,
-  examMode: 901,
+  universityType: 44,
+  examType: 41,
+  examMode: 40,
 } as const;
 
 export type CodeGroupKey = keyof typeof CODE_GROUPS;
@@ -28,7 +28,7 @@ export const USER_CODE_GROUPS = {
   gender: 18,
   religion: 21,
   nationality: 23,
-  leftHanded: 574,
+  leftHanded: 43,
 } as const;
 
 /**
