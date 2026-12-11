@@ -2,7 +2,13 @@ import { z } from "zod";
 
 import { apiRequest } from "@/lib/api/client";
 
-import type { RegistrationUniversityDto, RegistrationExamDto, ExamRegistrationDto, ExamRegistrationOptionsDto } from "./types";
+import type {
+  RegistrationUniversityDto,
+  RegistrationExamDto,
+  ExamRegistrationDto,
+  ExamRegistrationOptionsDto,
+  ForeignEducationPaymentCheckResultDto,
+} from "./types";
 
 /* ---------------------------------------------------------
    Input Types
@@ -24,12 +30,23 @@ export interface CreateExamRegistrationInput {
   fatherName: string | null;
   nationalCode: string;
   genderId: number | null;
+  genderPrimaryCode: number | null;
+  genderSubCode: number | null;
   birthCertificateNumber: string | null;
   birthDate: string | null;
   studentNumber: string | null;
   entryYear: number | null;
   phoneNumber: string | null;
   emergencyPhoneNumber: string | null;
+  isForeignNational: boolean;
+  examLanguageId: number | null;
+  admissionQuotaId: number | null;
+  failedCount: number | null;
+  isEducatedAbroad: boolean;
+  foreignGraduationYear: number | null;
+  totalGpa: number | null;
+  effectiveGpa: number | null;
+  isTopTwoPointFivePercentApplicant: boolean;
   customFieldValues: ExamRegistrationCustomFieldInput[];
 }
 
@@ -69,12 +86,27 @@ const registrationSchema = z.object({
   fatherName: z.string().nullish(),
   nationalCode: z.string(),
   genderId: z.number().nullish(),
+  genderPrimaryCode: z.number().nullish(),
+  genderSubCode: z.number().nullish(),
   birthCertificateNumber: z.string().nullish(),
   birthDate: z.string().nullish(),
   studentNumber: z.string().nullish(),
   entryYear: z.number().nullish(),
   phoneNumber: z.string().nullish(),
   emergencyPhoneNumber: z.string().nullish(),
+  isForeignNational: z.boolean().nullish(),
+  examLanguageId: z.number().nullish(),
+  examLanguageTitle: z.string().nullish(),
+  admissionQuotaId: z.number().nullish(),
+  admissionQuotaTitle: z.string().nullish(),
+  failedCount: z.number().nullish(),
+  isEducatedAbroad: z.boolean().nullish(),
+  foreignGraduationYear: z.number().nullish(),
+  isForeignEducationPaid: z.boolean().nullish(),
+  foreignEducationPaymentReference: z.string().nullish(),
+  totalGpa: z.number().nullish(),
+  effectiveGpa: z.number().nullish(),
+  isTopTwoPointFivePercentApplicant: z.boolean().nullish(),
   createdDate: z.string(),
   customFieldValues: z.array(customFieldValueSchema),
 });
@@ -101,10 +133,29 @@ const customFieldSchema = z.object({
   displayOrder: z.number(),
 });
 
+const codeOptionSchema = z.object({
+  id: z.number(),
+  primaryCode: z.number().nullish(),
+  subCode: z.number().nullish(),
+  title: z.string(),
+});
+
 const registrationOptionsSchema = z.object({
   capacities: z.array(capacityOptionSchema),
   customFields: z.array(customFieldSchema),
+  examLanguages: z.array(codeOptionSchema).nullish(),
+  admissionQuotas: z.array(codeOptionSchema).nullish(),
 });
+
+const paymentCheckSchema = z.object({
+  isPaid: z.boolean(),
+  reference: z.string().nullish(),
+  message: z.string().nullish(),
+});
+
+function normalizeCodeOption(item: z.infer<typeof codeOptionSchema>) {
+  return { ...item, primaryCode: item.primaryCode ?? null, subCode: item.subCode ?? null };
+}
 
 /* ---------------------------------------------------------
    Normalizers
@@ -118,6 +169,21 @@ function normalizeRegistration(item: z.infer<typeof registrationSchema>): ExamRe
     universityExamGuestCapacityId: item.universityExamGuestCapacityId ?? null,
     fatherName: item.fatherName ?? null,
     genderId: item.genderId ?? null,
+    genderPrimaryCode: item.genderPrimaryCode ?? null,
+    genderSubCode: item.genderSubCode ?? null,
+    isForeignNational: item.isForeignNational ?? false,
+    examLanguageId: item.examLanguageId ?? null,
+    examLanguageTitle: item.examLanguageTitle ?? null,
+    admissionQuotaId: item.admissionQuotaId ?? null,
+    admissionQuotaTitle: item.admissionQuotaTitle ?? null,
+    failedCount: item.failedCount ?? null,
+    isEducatedAbroad: item.isEducatedAbroad ?? false,
+    foreignGraduationYear: item.foreignGraduationYear ?? null,
+    isForeignEducationPaid: item.isForeignEducationPaid ?? false,
+    foreignEducationPaymentReference: item.foreignEducationPaymentReference ?? null,
+    totalGpa: item.totalGpa ?? null,
+    effectiveGpa: item.effectiveGpa ?? null,
+    isTopTwoPointFivePercentApplicant: item.isTopTwoPointFivePercentApplicant ?? false,
     birthCertificateNumber: item.birthCertificateNumber ?? null,
     birthDate: item.birthDate ?? null,
     studentNumber: item.studentNumber ?? null,
@@ -179,6 +245,31 @@ export async function getExamRegistrationOptions(examId: string, universityId: n
       optionsJson: item.optionsJson ?? null,
       validationJson: item.validationJson ?? null,
     })),
+    examLanguages: (result.examLanguages ?? []).map(normalizeCodeOption),
+    admissionQuotas: (result.admissionQuotas ?? []).map(normalizeCodeOption),
+  };
+}
+
+/* ---------------------------------------------------------
+   Foreign-educated payment check
+--------------------------------------------------------- */
+
+/** استعلام پرداخت داوطلب تحصیل‌کرده خارج */
+export async function checkForeignEducationPayment(input: {
+  examId: string;
+  nationalCode: string;
+  graduationYear: number;
+}): Promise<ForeignEducationPaymentCheckResultDto> {
+  const result = await apiRequest("examRegistrations/foreign-education-payment-check", {
+    method: "POST",
+    body: input,
+    schema: paymentCheckSchema,
+  });
+
+  return {
+    isPaid: result.isPaid,
+    reference: result.reference ?? null,
+    message: result.message ?? null,
   };
 }
 

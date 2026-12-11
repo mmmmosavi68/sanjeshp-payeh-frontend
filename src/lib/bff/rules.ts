@@ -221,6 +221,12 @@ const rules: Rule[] = [
     session: "none",
   },
   {
+    method: "POST",
+    pattern: /^examRegistrations\/foreign-education-payment-check$/i,
+    auth: true,
+    session: "none",
+  },
+  {
     method: "GET",
     pattern: new RegExp(`^examRegistrations/${GUID}$`, "i"),
     auth: true,

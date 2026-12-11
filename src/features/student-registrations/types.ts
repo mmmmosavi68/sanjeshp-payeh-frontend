@@ -28,12 +28,27 @@ export interface ExamRegistrationDto {
   fatherName: string | null;
   nationalCode: string;
   genderId: number | null;
+  genderPrimaryCode: number | null;
+  genderSubCode: number | null;
   birthCertificateNumber: string | null;
   birthDate: string | null;
   studentNumber: string | null;
   entryYear: number | null;
   phoneNumber: string | null;
   emergencyPhoneNumber: string | null;
+  isForeignNational: boolean;
+  examLanguageId: number | null;
+  examLanguageTitle: string | null;
+  admissionQuotaId: number | null;
+  admissionQuotaTitle: string | null;
+  failedCount: number | null;
+  isEducatedAbroad: boolean;
+  foreignGraduationYear: number | null;
+  isForeignEducationPaid: boolean;
+  foreignEducationPaymentReference: string | null;
+  totalGpa: number | null;
+  effectiveGpa: number | null;
+  isTopTwoPointFivePercentApplicant: boolean;
   createdDate: string;
   customFieldValues: ExamRegistrationCustomFieldValueDto[];
 }
@@ -60,7 +75,24 @@ export interface ExamRegistrationCustomFieldDto {
   displayOrder: number;
 }
 
+export interface ExamRegistrationCodeOptionDto {
+  id: number;
+  primaryCode: number | null;
+  subCode: number | null;
+  title: string;
+}
+
 export interface ExamRegistrationOptionsDto {
   capacities: ExamRegistrationCapacityOptionDto[];
   customFields: ExamRegistrationCustomFieldDto[];
+  /** زبان‌های فعال آزمون (برای اتباع خارج) */
+  examLanguages: ExamRegistrationCodeOptionDto[];
+  /** سهمیه‌های پذیرش در آزمون سراسری */
+  admissionQuotas: ExamRegistrationCodeOptionDto[];
+}
+
+export interface ForeignEducationPaymentCheckResultDto {
+  isPaid: boolean;
+  reference: string | null;
+  message: string | null;
 }
