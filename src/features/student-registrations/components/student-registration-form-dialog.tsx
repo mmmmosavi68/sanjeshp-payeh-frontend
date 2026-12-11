@@ -480,9 +480,10 @@ export function StudentRegistrationFormDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
-  dir="rtl"
-  className="!w-[95vw] !max-w-5xl max-h-[90vh] overflow-y-auto"
->
+        dir="rtl"
+        size="xl"
+        className="max-h-[90vh] overflow-y-auto"
+        >
         <DialogHeader>
           <DialogTitle>
             {isEdit ? tl("editCandidateDetails") : tl("registerNewCandidate")}
