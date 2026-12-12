@@ -177,12 +177,12 @@ export function StudentRegistrationFormDialog({
       setPaymentResult(null);
 
       try {
-        const [registrationOptions, registration] = await Promise.all([
-          getExamRegistrationOptions(examId, universityId),
-          registrationId
-            ? getExamRegistration(registrationId)
-            : Promise.resolve(null),
-        ]);
+          const [registrationOptions, registration] = await Promise.all([
+            getExamRegistrationOptions(examId, universityId, registrationId),
+            registrationId
+              ? getExamRegistration(registrationId)
+              : Promise.resolve(null),
+          ]);
 
         if (cancelled) return;
 
@@ -845,47 +845,79 @@ export function StudentRegistrationFormDialog({
               )}
             </section>
 
-            <section className="space-y-2 rounded-lg border p-3">
-              <h3 className="text-sm font-semibold">
-                {tl("examVenueUniversity")}
-              </h3>
+<section className="space-y-2 rounded-lg border p-3">
+  <h3 className="text-sm font-semibold">
+    {tl("examVenueUniversity")}
+  </h3>
 
-              <Select
-                value={form.capacityId}
-                onValueChange={(value) => updateField("capacityId", value)}
-                disabled={saving || options.capacities.length === 0}
-              >
-                <SelectTrigger className="w-full">
-                  <SelectValue placeholder={tl("selectTheExamVenueUniversity2")} />
-                </SelectTrigger>
+  <Select
+    value={form.capacityId}
+    onValueChange={(value) => updateField("capacityId", value)}
+    disabled={saving || options.capacities.length === 0}
+  >
+    <SelectTrigger className="w-full">
+      <SelectValue placeholder={tl("selectTheExamVenueUniversity2")} />
+    </SelectTrigger>
 
-                <SelectContent {...selectContentProps}>
-                  {options.capacities.map((capacity) => (
-                    <SelectItem
-                      key={capacity.universityExamCapacityId}
-                      value={capacity.universityExamCapacityId}
-                    >
-                      {capacity.examVenueUniversityTitle}
-                      {capacity.isOwnUniversity ? tl("mainUniversity") : tl("guest")}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+    <SelectContent {...selectContentProps}>
+      {options.capacities.map((capacity) => {
+        const isCurrentSelection =
+          capacity.universityExamCapacityId === form.capacityId;
 
-              {selectedCapacity && (
-                <p className="text-xs text-muted-foreground">
-                  {selectedCapacity.isOwnUniversity
-                    ? tl("mainUniversityCapacityIsSelected")
-                    : tl("guestCapacity", { p0: selectedCapacity.guestCapacity ?? "—" })}
-                </p>
+        const isFull = capacity.remainingCapacity === 0;
+
+        return (
+          <SelectItem
+            key={capacity.universityExamCapacityId}
+            value={capacity.universityExamCapacityId}
+            disabled={isFull && !isCurrentSelection}
+          >
+            <div className="flex w-full items-center justify-between gap-3">
+              <span>
+                {capacity.examVenueUniversityTitle}
+                {capacity.isOwnUniversity
+                  ? tl("mainUniversity")
+                  : tl("guest")}
+              </span>
+
+              {capacity.remainingCapacity !== null && (
+                <span
+                  className={`shrink-0 text-xs ${
+                    isFull
+                      ? "text-destructive"
+                      : "text-muted-foreground"
+                  }`}
+                >
+                  {isFull
+                    ? tl("capacityFull")
+                    : tl("remainingCapacity", {
+                        p0: capacity.remainingCapacity,
+                      })}
+                </span>
               )}
+            </div>
+          </SelectItem>
+        );
+      })}
+    </SelectContent>
+  </Select>
 
-              {options.capacities.length === 0 && (
-                <p className="text-xs text-destructive">
-                  {tl("noSelectableCapacityIsDefined")}
-                </p>
-              )}
-            </section>
+  {selectedCapacity && (
+    <p className="text-xs text-muted-foreground">
+      {selectedCapacity.isOwnUniversity
+        ? tl("mainUniversityCapacityIsSelected")
+        : tl("guestCapacity", {
+            p0: selectedCapacity.guestCapacity ?? "—",
+          })}
+    </p>
+  )}
+
+  {options.capacities.length === 0 && (
+    <p className="text-xs text-destructive">
+      {tl("noSelectableCapacityIsDefined")}
+    </p>
+  )}
+</section>
 
             <DialogFooter className="gap-2 sm:gap-2">
               <Button

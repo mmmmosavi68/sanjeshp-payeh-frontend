@@ -2,13 +2,7 @@ import { z } from "zod";
 
 import { apiRequest } from "@/lib/api/client";
 
-import type {
-  RegistrationUniversityDto,
-  RegistrationExamDto,
-  ExamRegistrationDto,
-  ExamRegistrationOptionsDto,
-  ForeignEducationPaymentCheckResultDto,
-} from "./types";
+import type { RegistrationUniversityDto, RegistrationExamDto, ExamRegistrationDto, ExamRegistrationOptionsDto, ForeignEducationPaymentCheckResultDto } from "./types";
 
 /* ---------------------------------------------------------
    Input Types
@@ -120,6 +114,7 @@ const capacityOptionSchema = z.object({
   isOwnUniversity: z.boolean(),
   universityExamGuestCapacityId: z.string().nullish(),
   guestCapacity: z.number().nullish(),
+  remainingCapacity: z.number().nullable(),
 });
 
 const customFieldSchema = z.object({
@@ -226,9 +221,14 @@ export async function listRegistrationExams(universityId: number): Promise<Regis
 --------------------------------------------------------- */
 
 /** دریافت ظرفیت‌های قابل انتخاب برای ثبت‌نام */
-export async function getExamRegistrationOptions(examId: string, universityId: number): Promise<ExamRegistrationOptionsDto> {
+/** دریافت ظرفیت‌های قابل انتخاب برای ثبت‌نام */
+export async function getExamRegistrationOptions(examId: string, universityId: number, registrationId?: string | null): Promise<ExamRegistrationOptionsDto> {
   const result = await apiRequest("examRegistrations/options", {
-    query: { examId, universityId },
+    query: {
+      examId,
+      universityId,
+      ...(registrationId ? { registrationId } : {}),
+    },
     schema: registrationOptionsSchema,
   });
 
@@ -239,6 +239,7 @@ export async function getExamRegistrationOptions(examId: string, universityId: n
       ownCapacity: item.ownCapacity ?? null,
       universityExamGuestCapacityId: item.universityExamGuestCapacityId ?? null,
       guestCapacity: item.guestCapacity ?? null,
+      remainingCapacity: item.remainingCapacity,
     })),
     customFields: result.customFields.map((item) => ({
       ...item,
@@ -249,17 +250,12 @@ export async function getExamRegistrationOptions(examId: string, universityId: n
     admissionQuotas: (result.admissionQuotas ?? []).map(normalizeCodeOption),
   };
 }
-
 /* ---------------------------------------------------------
    Foreign-educated payment check
 --------------------------------------------------------- */
 
 /** استعلام پرداخت داوطلب تحصیل‌کرده خارج */
-export async function checkForeignEducationPayment(input: {
-  examId: string;
-  nationalCode: string;
-  graduationYear: number;
-}): Promise<ForeignEducationPaymentCheckResultDto> {
+export async function checkForeignEducationPayment(input: { examId: string; nationalCode: string; graduationYear: number }): Promise<ForeignEducationPaymentCheckResultDto> {
   const result = await apiRequest("examRegistrations/foreign-education-payment-check", {
     method: "POST",
     body: input,

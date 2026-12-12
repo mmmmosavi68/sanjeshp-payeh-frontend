@@ -62,6 +62,7 @@ export interface ExamRegistrationCapacityOptionDto {
   isOwnUniversity: boolean;
   universityExamGuestCapacityId: string | null;
   guestCapacity: number | null;
+  remainingCapacity: number | null;
 }
 
 export interface ExamRegistrationCustomFieldDto {

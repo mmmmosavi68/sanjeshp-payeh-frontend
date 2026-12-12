@@ -1382,7 +1382,9 @@
         "selectEducatedAbroad": "Specify whether the candidate was educated abroad.",
         "effectiveGpaRequired": "Effective courses GPA is required.",
         "gpaInvalid": "GPA must be a number between 0 and 20.",
-        "selectTopApplicant": "Specify the top 2.5% applicant status."
+        "selectTopApplicant": "Specify the top 2.5% applicant status.",
+        "remainingCapacity": "Remaining capacity: {p0}",
+        "capacityFull": "Full"
       },
       "studentRegistrationManager": {
         "areYouSureYouWant": "Are you sure you want to delete the registration of \"{fullName}\"?",

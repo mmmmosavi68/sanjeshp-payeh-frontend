@@ -1383,7 +1383,9 @@
         "selectEducatedAbroad": "وضعیت «تحصیل‌کرده خارج» را مشخص کنید.",
         "effectiveGpaRequired": "معدل دروس موثر الزامی است.",
         "gpaInvalid": "معدل باید عددی بین ۰ تا ۲۰ باشد.",
-        "selectTopApplicant": "وضعیت «متقاضی ۲.۵ درصد برتر» را مشخص کنید."
+        "selectTopApplicant": "وضعیت «متقاضی ۲.۵ درصد برتر» را مشخص کنید.",
+        "remainingCapacity": "ظرفیت باقی‌مانده: {p0}",
+        "capacityFull": "ظرفیت تکمیل"
       },
       "studentRegistrationManager": {
         "areYouSureYouWant": "آیا از حذف ثبت‌نام «{fullName}» اطمینان دارید؟",
