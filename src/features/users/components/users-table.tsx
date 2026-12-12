@@ -111,25 +111,66 @@ function RoleBadges({ roles }: { roles: UserRecord["roles"] }) {
   );
 }
 
+
 function UniversityBadges({
   universities,
+  dir,
 }: {
   universities: UserRecord["universities"];
+  dir: "rtl" | "ltr";
 }) {
   if (!universities.length) {
     return <span className="text-muted-foreground">—</span>;
   }
 
+  const visibleUniversity = universities[0];
+  const remainingCount = universities.length - 1;
+
   return (
-    <div className="flex flex-wrap gap-1">
-      {universities.map((university) => (
-        <Badge key={university.id} variant="outline">
-          {university.title}
-        </Badge>
-      ))}
+    <div className="flex min-w-0 max-w-48 items-center gap-1">
+      <Badge
+        variant="outline"
+        className="min-w-0 max-w-36 truncate"
+        title={visibleUniversity.title}
+      >
+        {visibleUniversity.title}
+      </Badge>
+
+      {remainingCount > 0 && (
+        <DropdownMenu dir={dir}>
+          <DropdownMenuTrigger asChild>
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              className="h-6 shrink-0 px-2 text-xs"
+              aria-label={`مشاهده ${universities.length} دانشگاه`}
+            >
+              +{remainingCount}
+            </Button>
+          </DropdownMenuTrigger>
+
+          <DropdownMenuContent
+            align="start"
+            className="w-72 max-h-72 overflow-y-auto"
+          >
+            <div className="flex flex-col gap-1 p-1">
+              {universities.map((university) => (
+                <div
+                  key={university.id}
+                  className="rounded-sm px-2 py-2 text-sm leading-6 hover:bg-accent"
+                >
+                  {university.title}
+                </div>
+              ))}
+            </div>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      )}
     </div>
   );
 }
+
 
 
 function UserCell({ user }: { user: UserRecord }) {
@@ -694,6 +735,7 @@ export function UsersTable() {
                         <TableCell className="text-right align-middle">
                           <UniversityBadges
                             universities={user.universities}
+                            dir={dir}
                           />
                         </TableCell>
 
@@ -850,7 +892,10 @@ export function UsersTable() {
                     <div className="mt-3 flex flex-wrap items-center gap-2">
                       <StatusBadge active={user.isActive} />
                       <RoleBadges roles={user.roles} />
-                      <UniversityBadges universities={user.universities} />
+                      <UniversityBadges
+                          universities={user.universities}
+                          dir={dir}
+                        />
                     </div>
 
                     <div className="mt-3 border-t pt-3 text-xs text-muted-foreground">

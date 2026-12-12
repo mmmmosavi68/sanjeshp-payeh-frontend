@@ -113,7 +113,13 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
               name: t("appName"),
               companyName: t("company"),
               company: (chunks) => (
-                <span className="font-semibold text-red-500 hover:text-red-400 cursor-pointer">{chunks}</span>
+              <a
+                  href={t("companyWebsite")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-red-500 transition-colors hover:text-red-400">
+                  {chunks}
+              </a>  
               ),
             })}
           </footer>
