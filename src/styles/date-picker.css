@@ -1,0 +1,149 @@
+/*
+ * Theme for the shared <DateTimePicker /> (react-multi-date-picker).
+ * Everything is driven by the app's CSS variables, so light / dark mode and the
+ * colour palettes work automatically — no JS and no extra theme class is needed.
+ * All selectors are scoped to `.sp-calendar` so they win over the library's
+ * built-in (injected) styles without !important.
+ */
+.sp-calendar {
+  font-family: inherit;
+}
+
+.sp-calendar .rmdp-wrapper {
+  background: transparent;
+  color: var(--popover-foreground);
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+  font-family: inherit;
+}
+
+.sp-calendar .rmdp-calendar {
+  padding: 6px 6px 0;
+}
+
+.sp-calendar .rmdp-calendar :focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 1px;
+}
+
+.sp-calendar .rmdp-border-top,
+.sp-calendar .rmdp-border-bottom,
+.sp-calendar .rmdp-border-left,
+.sp-calendar .rmdp-border-right {
+  border-color: var(--border);
+}
+
+/* Header (month / year + arrows) */
+.sp-calendar .rmdp-header-values,
+.sp-calendar .rmdp-header-values span {
+  color: var(--popover-foreground);
+  font-weight: 600;
+}
+
+.sp-calendar .rmdp-header-values span:hover {
+  color: var(--primary);
+  cursor: pointer;
+}
+
+.sp-calendar .rmdp-arrow {
+  border-color: var(--muted-foreground);
+}
+
+.sp-calendar .rmdp-arrow-container:hover {
+  background-color: var(--muted);
+  box-shadow: none;
+}
+
+.sp-calendar .rmdp-arrow-container:hover .rmdp-arrow {
+  border-color: var(--foreground);
+}
+
+.sp-calendar .rmdp-arrow-container.disabled:hover {
+  background-color: transparent;
+}
+
+.sp-calendar .rmdp-arrow-container.disabled .rmdp-arrow,
+.sp-calendar .rmdp-arrow-container.disabled:hover .rmdp-arrow {
+  border-color: var(--muted-foreground);
+  opacity: 0.4;
+}
+
+/* Week days + days */
+.sp-calendar .rmdp-week-day {
+  color: var(--muted-foreground);
+  font-weight: 500;
+}
+
+.sp-calendar .rmdp-day {
+  color: var(--popover-foreground);
+}
+
+.sp-calendar .rmdp-day.rmdp-deactive {
+  color: var(--muted-foreground);
+  opacity: 0.55;
+}
+
+.sp-calendar .rmdp-day.rmdp-disabled {
+  color: var(--muted-foreground);
+  opacity: 0.35;
+}
+
+.sp-calendar .rmdp-day.rmdp-today span {
+  background-color: var(--accent);
+  color: var(--accent-foreground);
+  font-weight: 700;
+}
+
+@media (hover: hover) {
+  .sp-calendar .rmdp-day:not(.rmdp-disabled, .rmdp-day-hidden) span:hover {
+    background-color: var(--muted);
+    color: var(--foreground);
+  }
+}
+
+.sp-calendar .rmdp-day.rmdp-selected span:not(.highlight),
+.sp-calendar .rmdp-day.rmdp-selected:not(.rmdp-disabled, .rmdp-day-hidden) span:hover {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  box-shadow: none;
+}
+
+.sp-calendar .rmdp-day.rmdp-deactive.rmdp-selected span {
+  background-color: var(--primary);
+  opacity: 0.7;
+  box-shadow: none;
+}
+
+/* Month / year pickers */
+.sp-calendar .rmdp-month-picker,
+.sp-calendar .rmdp-year-picker {
+  background-color: var(--popover);
+  color: var(--popover-foreground);
+}
+
+/* Time picker */
+.sp-calendar .rmdp-time-picker {
+  color: var(--popover-foreground);
+  padding: 6px 4px;
+}
+
+.sp-calendar .rmdp-time-picker div input {
+  background-color: transparent;
+  color: var(--popover-foreground);
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.sp-calendar .rmdp-time-picker div input:focus {
+  background-color: var(--muted);
+  outline: none;
+}
+
+.sp-calendar .rmdp-time-picker div .rmdp-am {
+  color: var(--popover-foreground);
+}
+
+.sp-calendar .rmdp-time-picker .dvdr {
+  color: var(--muted-foreground);
+}

@@ -5,6 +5,7 @@ import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 
+import { DateTimePicker } from "@/components/shared/date-time-picker";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -631,31 +632,33 @@ export function AuditLogsTable() {
           placeholder={t("filters.statusCode")}
         />
 
-        <label className="flex flex-col gap-1 text-xs text-muted-foreground">
-          {t("filters.fromUtc")}
+        <div className="flex flex-col gap-1 text-xs text-muted-foreground">
+          <span>{t("filters.fromUtc")}</span>
 
-          <Input
-            type="date"
+          <DateTimePicker
+            mode="date"
             value={fromUtc}
-            onChange={(e) => {
-              setFromUtc(e.target.value);
+            max={toUtc || undefined}
+            onChange={(value) => {
+              setFromUtc(value);
               setPage(1);
             }}
           />
-        </label>
+        </div>
 
-        <label className="flex flex-col gap-1 text-xs text-muted-foreground">
-          {t("filters.toUtc")}
+        <div className="flex flex-col gap-1 text-xs text-muted-foreground">
+          <span>{t("filters.toUtc")}</span>
 
-          <Input
-            type="date"
+          <DateTimePicker
+            mode="date"
             value={toUtc}
-            onChange={(e) => {
-              setToUtc(e.target.value);
+            min={fromUtc || undefined}
+            onChange={(value) => {
+              setToUtc(value);
               setPage(1);
             }}
           />
-        </label>
+        </div>
       </div>
 
       {/* Table */}

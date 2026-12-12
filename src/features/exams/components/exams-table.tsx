@@ -9,6 +9,7 @@ import { StatusBadge } from "@/components/shared/status-badge";
 import { Button } from "@/components/ui/button";
 import { Can } from "@/features/permissions/use-permission";
 import { useFormatters } from "@/lib/format";
+import { formatDateTime } from "@/lib/dates";
 
 import type { ExamDto } from "../types";
 
@@ -33,11 +34,51 @@ export function ExamsTable({ rows, loading, failed, toolbar, search, onRetry, on
     { id: "session", header: tl("session"), sortValue: (e) => e.examSessionTitle, cell: (e) => e.examSessionTitle || "—" },
     { id: "type", header: tl("examType"), hideOnMobile: true, sortValue: (e) => e.examTypeTitle, cell: (e) => e.examTypeTitle || "—" },
     { id: "mode", header: tl("deliveryMode"), hideOnMobile: true, sortValue: (e) => e.examModeTitle, cell: (e) => e.examModeTitle || "—" },
-    { id: "start", header: tl("registrationStart"), hideOnMobile: true, sortValue: (e) => e.registrationStartDate, cell: (e) => date(e.registrationStartDate) },
-    { id: "end", header: tl("registrationEnd"), hideOnMobile: true, sortValue: (e) => e.registrationEndDate, cell: (e) => date(e.registrationEndDate) },
+  {
+  id: "registrationPeriod",
+  header: tl("registrationPeriod"),
+  hideOnMobile: true,
+  sortValue: (e) => e.registrationStartDate,
+  cell: (e) => (
+    <div className="flex flex-col gap-1.5 whitespace-nowrap text-xs">
+      <span>
+        <span className="text-muted-foreground">{tl("start")}:</span>{" "}
+        {formatDateTime(e.registrationStartDate)}
+      </span>
+      <span>
+        <span className="text-muted-foreground">{tl("end")}:</span>{" "}
+        {formatDateTime(e.registrationEndDate)}
+      </span>
+    </div>
+  ),
+},
+{
+  id: "editPeriod",
+  header: tl("editPeriod"),
+  hideOnMobile: true,
+  sortValue: (e) => e.editStartDate ?? "",
+  cell: (e) => (
+    <div className="flex flex-col gap-1.5 whitespace-nowrap text-xs">
+      {e.editStartDate && e.editEndDate ? (
+        <>
+          <span>
+            <span className="text-muted-foreground">{tl("start")}:</span>{" "}
+            {formatDateTime(e.editStartDate)}
+          </span>
+          <span>
+            <span className="text-muted-foreground">{tl("end")}:</span>{" "}
+            {formatDateTime(e.editEndDate)}
+          </span>
+        </>
+      ) : (
+        <span className="text-muted-foreground">—</span>
+      )}
+    </div>
+  ),
+},
     { id: "status", header: tl("status"), cell: (e) => <StatusBadge active={e.isActive} /> },
   ];
-
+console.log(rows)
   return (
     <DataTable
       columns={columns}

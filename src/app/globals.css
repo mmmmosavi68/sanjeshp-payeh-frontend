@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "../styles/palettes.css";
+@import "../styles/date-picker.css";
 @import "sonner/dist/styles.css";
 
 @custom-variant dark (&:is(.dark *));

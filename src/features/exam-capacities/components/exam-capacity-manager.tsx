@@ -15,13 +15,7 @@ import {
 
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { SelectField } from "@/components/shared/select-field";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState, ErrorState } from "@/components/shared/data-states";
 import { useRemoteData } from "@/hooks/use-remote-data";
@@ -302,29 +296,19 @@ export function ExamCapacityManager() {
               {universities[0].title}
             </div>
           ) : (
-            <Select
-              value={universityId}
-              onValueChange={(value) => {
-                setUniversityId(value);
+           <SelectField
+              placeholder={tl("selectAUniversity")}
+              options={universities.map((university) => ({
+                value: String(university.id),
+                label: university.title,
+              }))}
+              value={universityId || null}
+              onChange={(value) => {
+                setUniversityId(value ?? "");
                 setExamId("");
                 setEditingExamId(null);
               }}
-            >
-              <SelectTrigger className="h-9 w-full text-sm">
-                <SelectValue placeholder={tl("selectAUniversity")} />
-              </SelectTrigger>
-
-              <SelectContent {...selectContentProps}>
-                {universities.map((university) => (
-                  <SelectItem
-                    key={university.id}
-                    value={String(university.id)}
-                  >
-                    {university.title}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            />
           )}
         </div>
 
@@ -421,22 +405,17 @@ export function ExamCapacityManager() {
                   {selectedExam.examTitle}
                 </p>
               ) : availableExams.length ? (
-                <Select value={examId} onValueChange={setExamId}>
-                  <SelectTrigger className="h-9 w-full text-sm">
-                    <SelectValue placeholder={tl("selectAnExam")} />
-                  </SelectTrigger>
-
-                  <SelectContent {...selectContentProps}>
-                    {availableExams.map((exam) => (
-                      <SelectItem key={exam.examId} value={exam.examId}>
-                        {exam.examTitle}
-                        {exam.examSessionTitle
-                          ? ` - ${exam.examSessionTitle}`
-                          : ""}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+              <SelectField
+                  placeholder={tl("selectAnExam")}
+                  options={availableExams.map((exam) => ({
+                    value: exam.examId,
+                    label: exam.examSessionTitle
+                      ? `${exam.examTitle} - ${exam.examSessionTitle}`
+                      : exam.examTitle,
+                  }))}
+                  value={examId || null}
+                  onChange={(value) => setExamId(value ?? "")}
+                />
               ) : (
                 <p className="rounded-md bg-muted/40 px-3 py-4 text-center text-sm text-muted-foreground">
                   {definedExams.length

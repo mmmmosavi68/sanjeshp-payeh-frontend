@@ -44,6 +44,7 @@ import type {
   ForeignEducationPaymentCheckResultDto,
 } from "../types";
 import { useTranslations } from "next-intl";
+import { DateTimePicker } from "@/components/shared/date-time-picker";
 
 interface Props {
   open: boolean;
@@ -625,10 +626,10 @@ export function StudentRegistrationFormDialog({
               </Field>
 
               <Field label={tl("dateOfBirth")}>
-                <Input
-                  type="date"
+                <DateTimePicker
+                  mode="date"
                   value={form.birthDate}
-                  onChange={(e) => updateField("birthDate", e.target.value)}
+                  onChange={(value) => updateField("birthDate", value)}
                   disabled={saving}
                 />
               </Field>

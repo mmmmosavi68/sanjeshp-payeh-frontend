@@ -4,19 +4,21 @@ import { useApiError } from "@/hooks/use-api-error";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { z } from "zod";
 import { toast } from "sonner";
 
+import { DateTimePicker } from "@/components/shared/date-time-picker";
 import { Button } from "@/components/ui/button";
 import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetFooter,
-  SheetHeader,
-  SheetTitle,
-} from "@/components/ui/sheet";
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+
 
 import {
   createExamSession,
@@ -98,6 +100,7 @@ export function ExamSessionFormSheet({
 
   const {
     register,
+    control,
     handleSubmit,
     reset,
     formState: { errors, isSubmitting },
@@ -158,20 +161,18 @@ export function ExamSessionFormSheet({
   }
 
   return (
-    <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent
-        side="right"
-        className="w-full gap-0 p-0 sm:max-w-xl"
-      >
-        <SheetHeader className="border-b px-4 py-3 pe-14">
-          <SheetTitle>
-            {isEdit ? tl("editExamSession") : tl("createNewExamSession")}
-          </SheetTitle>
+<Dialog open={open} onOpenChange={onOpenChange}>
+  <DialogContent className="flex max-h-[90vh] w-[calc(100%-2rem)] flex-col gap-0 overflow-hidden p-0 sm:max-w-2xl">
 
-          <SheetDescription>
+    <DialogHeader className="border-b px-6 py-4">
+      <DialogTitle>
+            {isEdit ? tl("editExamSession") : tl("createNewExamSession")}
+          </DialogTitle>
+
+      <DialogDescription>
             {tl("specifyTheTitleDateAnd")}
-          </SheetDescription>
-        </SheetHeader>
+         </DialogDescription>
+    </DialogHeader>
 
         <form
           onSubmit={handleSubmit(onSubmit)}
@@ -214,63 +215,69 @@ export function ExamSessionFormSheet({
                 )}
               </div>
 
-              <div className="flex flex-col gap-2">
-                <label htmlFor="exam-session-date" className="text-sm font-medium">
-                  {tl("examDate")}
-                </label>
-
-                <input
-                  id="exam-session-date"
-                  type="date"
-                  className={inputClassName}
-                  {...register("examDate")}
-                />
-
-                {errors.examDate?.message && (
-                  <p className="text-xs text-destructive">
-                    {tl(`validation.${errors.examDate.message}`)}
-                  </p>
+              <Controller
+                control={control}
+                name="examDate"
+                render={({ field }) => (
+                  <DateTimePicker
+                    id="exam-session-date"
+                    mode="date"
+                    label={tl("examDate")}
+                    value={field.value}
+                    onChange={field.onChange}
+                    onBlur={field.onBlur}
+                    clearable={false}
+                    error={
+                      errors.examDate?.message
+                        ? tl(`validation.${errors.examDate.message}`)
+                        : undefined
+                    }
+                  />
                 )}
-              </div>
+              />
 
               <div className="grid gap-4 sm:grid-cols-2">
-                <div className="flex flex-col gap-2">
-                  <label htmlFor="exam-session-start" className="text-sm font-medium">
-                    {tl("startTime")}
-                  </label>
-
-                  <input
-                    id="exam-session-start"
-                    type="time"
-                    className={inputClassName}
-                    {...register("startTime")}
-                  />
-
-                  {errors.startTime?.message && (
-                    <p className="text-xs text-destructive">
-                      {tl(`validation.${errors.startTime.message}`)}
-                    </p>
+                <Controller
+                  control={control}
+                  name="startTime"
+                  render={({ field }) => (
+                    <DateTimePicker
+                      id="exam-session-start"
+                      mode="time"
+                      label={tl("startTime")}
+                      value={field.value}
+                      onChange={field.onChange}
+                      onBlur={field.onBlur}
+                      clearable={false}
+                      error={
+                        errors.startTime?.message
+                          ? tl(`validation.${errors.startTime.message}`)
+                          : undefined
+                      }
+                    />
                   )}
-                </div>
+                />
 
-                <div className="flex flex-col gap-2">
-                  <label htmlFor="exam-session-end" className="text-sm font-medium">
-                    {tl("endTime")}
-                  </label>
-
-                  <input
-                    id="exam-session-end"
-                    type="time"
-                    className={inputClassName}
-                    {...register("endTime")}
-                  />
-
-                  {errors.endTime?.message && (
-                    <p className="text-xs text-destructive">
-                      {tl(`validation.${errors.endTime.message}`)}
-                    </p>
+                <Controller
+                  control={control}
+                  name="endTime"
+                  render={({ field }) => (
+                    <DateTimePicker
+                      id="exam-session-end"
+                      mode="time"
+                      label={tl("endTime")}
+                      value={field.value}
+                      onChange={field.onChange}
+                      onBlur={field.onBlur}
+                      clearable={false}
+                      error={
+                        errors.endTime?.message
+                          ? tl(`validation.${errors.endTime.message}`)
+                          : undefined
+                      }
+                    />
                   )}
-                </div>
+                />
               </div>
 
               {isEdit && (
@@ -289,7 +296,7 @@ export function ExamSessionFormSheet({
             </section>
           </div>
 
-          <SheetFooter className="border-t px-4 py-4">
+    <DialogFooter className="border-t px-6 py-4">
             <div className="flex justify-end gap-2">
               <Button
                 type="button"
@@ -311,9 +318,9 @@ export function ExamSessionFormSheet({
                 {isEdit ? tl("saveChanges") : tl("createSession")}
               </Button>
             </div>
-          </SheetFooter>
+    </DialogFooter>
         </form>
-      </SheetContent>
-    </Sheet>
+    </DialogContent>
+</Dialog>
   );
 }

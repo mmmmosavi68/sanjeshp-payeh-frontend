@@ -5,15 +5,17 @@ import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { FormField } from "@/components/shared/form-field";
+import { DateTimePicker } from "@/components/shared/date-time-picker";
 import { Button } from "@/components/ui/button";
 import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetFooter,
-  SheetHeader,
-  SheetTitle,
-} from "@/components/ui/sheet";
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+
 
 import { createExam, updateExam } from "../api";
 
@@ -64,14 +66,25 @@ const emptyValues: FormValues = {
   isActive: true,
 };
 
+
 function toLocalInput(value: string | null | undefined) {
   if (!value) return "";
 
-  const date = new Date(value);
-  const offset = date.getTimezoneOffset() * 60000;
+  // SQL datetime2 / DateTime بدون منطقه زمانی
+  // نباید تبدیل UTC روی آن انجام شود.
+  if (!/[zZ]|[+-]\d{2}:\d{2}$/.test(value)) {
+    return value.replace(" ", "T").slice(0, 16);
+  }
 
+  // فقط مقادیر دارای timezone صریح تبدیل شوند.
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) return "";
+
+  const offset = date.getTimezoneOffset() * 60000;
   return new Date(date.getTime() - offset).toISOString().slice(0, 16);
 }
+
 
 export function ExamFormSheet({
   open,
@@ -172,14 +185,10 @@ export function ExamFormSheet({
       examSessionId: values.examSessionId,
       examTypeKey: values.examTypeKey,
       examModeKey: values.examModeKey,
-      registrationStartDate: new Date(values.registrationStartDate).toISOString(),
-      registrationEndDate: new Date(values.registrationEndDate).toISOString(),
-      editStartDate: values.editStartDate
-        ? new Date(values.editStartDate).toISOString()
-        : null,
-      editEndDate: values.editEndDate
-        ? new Date(values.editEndDate).toISOString()
-        : null,
+     registrationStartDate: values.registrationStartDate,
+registrationEndDate: values.registrationEndDate,
+editStartDate: values.editStartDate || null,
+editEndDate: values.editEndDate || null,
       description: values.description.trim() || null,
     };
 
@@ -214,16 +223,18 @@ export function ExamFormSheet({
   const codeOptionsReady = examTypes.loading || examModes.loading || (examTypes.options.length > 0 && examModes.options.length > 0);
 
   return (
-    <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent side="right" className="w-full gap-0 p-0 sm:max-w-xl">
-        <SheetHeader className="border-b px-4 py-3 pe-14">
-          <SheetTitle>
+<Dialog open={open} onOpenChange={onOpenChange}>
+  <DialogContent className="flex max-h-[90vh] w-[calc(100%-2rem)] flex-col gap-0 overflow-hidden p-0 sm:max-w-2xl">
+
+    <DialogHeader className="border-b px-6 py-4">
+      <DialogTitle>
             {isEdit ? tl("editExam") : tl("defineNewExam")}
-          </SheetTitle>
-          <SheetDescription>
+      </DialogTitle>
+
+      <DialogDescription>
             {tl("specifyTheExamDetailsAnd")}
-          </SheetDescription>
-        </SheetHeader>
+      </DialogDescription>
+    </DialogHeader>
 
         <form
           onSubmit={handleSubmit}
@@ -291,20 +302,21 @@ export function ExamFormSheet({
               <h3 className="text-sm font-semibold">{tl("registrationWindow")}</h3>
 
               <div className="grid gap-4 sm:grid-cols-2">
-                <FormField
+                <DateTimePicker
                   id="registration-start"
+                  mode="datetime"
                   label={tl("registrationStart")}
-                  type="datetime-local"
                   value={values.registrationStartDate}
-                  onChange={(event) => setField("registrationStartDate", event.target.value)}
+                  onChange={(value) => setField("registrationStartDate", value)}
                 />
 
-                <FormField
+                <DateTimePicker
                   id="registration-end"
+                  mode="datetime"
+                  min={values.registrationStartDate}
                   label={tl("registrationEnd")}
-                  type="datetime-local"
                   value={values.registrationEndDate}
-                  onChange={(event) => setField("registrationEndDate", event.target.value)}
+                  onChange={(value) => setField("registrationEndDate", value)}
                 />
               </div>
             </section>
@@ -313,20 +325,21 @@ export function ExamFormSheet({
               <h3 className="text-sm font-semibold">{tl("informationEditWindowOptional")}</h3>
 
               <div className="grid gap-4 sm:grid-cols-2">
-                <FormField
+                <DateTimePicker
                   id="edit-start"
+                  mode="datetime"
                   label={tl("editWindowStart")}
-                  type="datetime-local"
                   value={values.editStartDate}
-                  onChange={(event) => setField("editStartDate", event.target.value)}
+                  onChange={(value) => setField("editStartDate", value)}
                 />
 
-                <FormField
+                <DateTimePicker
                   id="edit-end"
+                  mode="datetime"
+                  min={values.editStartDate}
                   label={tl("editWindowEnd")}
-                  type="datetime-local"
                   value={values.editEndDate}
-                  onChange={(event) => setField("editEndDate", event.target.value)}
+                  onChange={(value) => setField("editEndDate", value)}
                 />
               </div>
             </section>
@@ -356,7 +369,7 @@ export function ExamFormSheet({
             </section>
           </div>
 
-          <SheetFooter className="border-t px-4 py-4">
+    <DialogFooter className="border-t px-6 py-4">
             <div className="flex justify-end gap-2">
               <Button
                 type="button"
@@ -379,9 +392,10 @@ export function ExamFormSheet({
                 {isEdit ? tl("saveChanges") : tl("createExam")}
               </Button>
             </div>
-          </SheetFooter>
+    </DialogFooter>
         </form>
-      </SheetContent>
-    </Sheet>
+
+  </DialogContent>
+</Dialog>
   );
 }

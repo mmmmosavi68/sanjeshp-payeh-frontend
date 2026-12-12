@@ -1,9 +1,18 @@
 {
+  "datePicker": {
+    "selectDate": "Select date",
+    "selectTime": "Select time",
+    "selectDateTime": "Select date and time",
+    "today": "Today",
+    "now": "Now",
+    "clear": "Clear",
+    "done": "Done"
+  },
   "common": {
     "appName": "Payeh System",
     "brandMark": "PN",
     "company": "Compony Project Negar Iranian",
-    "companyWebsite":"https://projectnegar.ir",
+    "companyWebsite": "https://projectnegar.ir",
     "otherLanguage": "فارسی",
     "switchLanguage": "Switch language",
     "palette": "Color palette",
@@ -936,7 +945,11 @@
         "defineANewExamTo": "Define a new exam to get started.",
         "deleteExam": "Delete exam",
         "areYouSureYouWant": "Are you sure you want to delete the exam \"{p0}\"? It can't be deleted if it has capacity or registrations.",
-        "allModes": "All delivery modes"
+        "allModes": "All delivery modes",
+        "registrationPeriod": "Registration Period",
+        "editPeriod": "Edit Period",
+        "start": "Start",
+        "end": "End"
       },
       "examFormSheet": {
         "enterTheExamTitle": "Enter the exam title.",

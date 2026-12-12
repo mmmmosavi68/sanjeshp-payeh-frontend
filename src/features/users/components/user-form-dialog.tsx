@@ -10,6 +10,7 @@ import { SelectField } from "@/components/shared/select-field";
 import { toast } from "sonner";
 
 import { FormField } from "@/components/shared/form-field";
+import { DateTimePicker } from "@/components/shared/date-time-picker";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -521,12 +522,20 @@ useEffect(() => {
       <div className="grid gap-4 sm:grid-cols-2">
         {renderCodeSelect("nationality", t("form.nationality"), codeOptions?.nationality)}
 
-        <FormField
-          id="user-expire-date"
-          label={t("form.expireDate")}
-          type="date"
-          error={errors.expireDate?.message}
-          {...register("expireDate")}
+        <Controller
+          control={control}
+          name="expireDate"
+          render={({ field }) => (
+            <DateTimePicker
+              id="user-expire-date"
+              mode="date"
+              label={t("form.expireDate")}
+              value={field.value}
+              onChange={field.onChange}
+              onBlur={field.onBlur}
+              error={errors.expireDate?.message}
+            />
+          )}
         />
       </div>
 

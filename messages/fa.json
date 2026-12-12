@@ -1,4 +1,13 @@
 {
+  "datePicker": {
+    "selectDate": "انتخاب تاریخ",
+    "selectTime": "انتخاب ساعت",
+    "selectDateTime": "انتخاب تاریخ و ساعت",
+    "today": "امروز",
+    "now": "اکنون",
+    "clear": "پاک کردن",
+    "done": "تأیید"
+  },
   "common": {
     "appName": "سامانه جامع علوم پایه",
     "brandMark": "پ ن",
@@ -936,7 +945,12 @@
         "defineANewExamTo": "برای شروع، آزمون جدید تعریف کنید.",
         "deleteExam": "حذف آزمون",
         "areYouSureYouWant": "آیا از حذف آزمون «{p0}» مطمئن هستید؟ در صورت وجود ظرفیت یا ثبت‌نام، امکان حذف وجود ندارد.",
-        "allModes": "همه نحوه‌های برگزاری"
+        "allModes": "همه نحوه‌های برگزاری",
+
+        "registrationPeriod": "بازه ثبت‌نام",
+        "editPeriod": "بازه ویرایش",
+        "start": "شروع",
+        "end": "پایان"
       },
       "examFormSheet": {
         "enterTheExamTitle": "عنوان آزمون را وارد کنید.",

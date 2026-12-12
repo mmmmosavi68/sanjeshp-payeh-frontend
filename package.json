@@ -22,6 +22,7 @@
     "pg": "8.20.0",
     "radix-ui": "^1.8.1",
     "react": "19.2.6",
+    "react-date-object": "^2.1.9",
     "react-dom": "19.2.6",
     "react-hook-form": "^7.92.0",
     "react-multi-date-picker": "^4.5.2",
